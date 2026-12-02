@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Masala Chai for Two</title>
+<style>
+:root{--bg:#fbf7f0;--fg:#2b2118;--mut:#7a6a5a;--ac:#b5541c;--bd:#e6dccd;--cb:#f3ece0}
+@media(prefers-color-scheme:dark){:root{--bg:#17130f;--fg:#eadfce;--mut:#a39482;--ac:#e0894f;--bd:#352d24;--cb:#1f1a14}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,serif}
+main{max-width:34rem;margin:0 auto;padding:2rem 1.2rem 3rem}
+h1{font-size:1.7rem;margin:0 0 .3rem;color:var(--ac)}
+h2{font-size:1.05rem;margin:1.8rem 0 .4rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+p.s{margin:0;color:var(--mut);font-style:italic}
+ul,ol{padding-left:1.3rem;margin:.3rem 0}
+li{margin:.25rem 0}
+footer{margin-top:2.5rem;border-top:1px solid var(--bd);padding-top:1rem;color:var(--mut);font-size:.9rem}
+#v{max-width:60rem}
+#v .h{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.8rem;font:15px ui-monospace,Menlo,Consolas,monospace}
+#v .h b{flex:1;color:var(--ac)}
+#v button{font:inherit;color:var(--fg);background:var(--cb);border:1px solid var(--bd);border-radius:6px;padding:.3rem .7rem}
+#v .w{display:flex;overflow:auto;background:var(--cb);border:1px solid var(--bd);border-radius:8px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+#v pre{margin:0;padding:.8rem .7rem;tab-size:4}
+#v .n{color:var(--mut);text-align:right;user-select:none;position:sticky;left:0;background:var(--cb);border-right:1px solid var(--bd)}
+</style>
+</head>
+<body>
+<main id="app">
+<h1>Masala Chai for Two</h1>
+<p class="s">A slow, spicy cup for a rainy afternoon.</p>
+<h2>Ingredients</h2>
+<ul>
+<li>1 cup water</li>
+<li>1 cup whole milk</li>
+<li>2 tsp strong black tea leaves</li>
+<li>4 green cardamom pods, lightly crushed</li>
+<li>1 small piece of ginger, grated</li>
+<li>1 clove and a pinch of black pepper</li>
+<li>2 tsp sugar, or to taste</li>
+</ul>
+<h2>Method</h2>
+<ol>
+<li>Boil the water with the ginger, cardamom, clove and pepper for two minutes.</li>
+<li>Add the tea leaves and simmer for another minute until the colour deepens.</li>
+<li>Pour in the milk and sugar, and bring it to a gentle boil.</li>
+<li>Let it rise twice, lowering the heat each time, then strain into cups.</li>
+</ol>
+<footer>Best served hot, with biscuits.</footer>
+</main>
+<script id="d" type="text/plain">
+//rectangle.cpp
+#include <iostream>
+using namespace std;
+
+class Rectangle {
+    double length, breadth;
+
+public:
+    void set(double l, double b) {
+        length = l;
+        breadth = b;
+    }
+
+    double area() {
+        return length * breadth;
+    }
+
+    double perimeter() {
+        return 2 * (length + breadth);
+    }
+};
+
+int main() {
+    Rectangle r;
+
+    r.set(10, 5);
+
+    cout << "Area: " << r.area() << endl;
+    cout << "Perimeter: " << r.perimeter() << endl;
+
+    return 0;
+}
+------------------------------------------------------------
+
+//cuboid.cpp
+#include <iostream>
+using namespace std;
+
+class Cuboid {
+    double length, width, height;
+
+public:
+    void setDimension(double l, double w, double h) {
+        length = l;
+        width = w;
+        height = h;
+    }
+
+    double volume() {
+        return length * width * height;
+    }
+
+    double surfaceArea() {
+        return 2 * (length * width + width * height + height * length);
+    }
+};
+
+int main() {
+    Cuboid c;
+
+    c.setDimension(10, 5, 4);
+
+    cout << "Volume: " << c.volume() << endl;
+    cout << "Surface Area: " << c.surfaceArea() << endl;
+
+    return 0;
+}
+------------------------------------------------------------
+
+//calculator.cpp
+#include <iostream>
+using namespace std;
+
+class Calculator {
+    double val1, val2;
+
+public:
+    void setValue(double a, double b) {
+        val1 = a;
+        val2 = b;
+    }
+
+    double add() {
+        return val1 + val2;
+    }
+
+    double subtract() {
+        return val1 - val2;
+    }
+
+    double multiply() {
+        return val1 * val2;
+    }
+
+    double divide() {
+        return val2 != 0 ? val1 / val2 : 0;
+    }
+};
+
+int main() {
+    Calculator c;
+
+    c.setValue(20, 10);
+
+    cout << "Addition: " << c.add() << endl;
+    cout << "Subtraction: " << c.subtract() << endl;
+    cout << "Multiplication: " << c.multiply() << endl;
+    cout << "Division: " << c.divide() << endl;
+
+    return 0;
+}
+------------------------------------------------------------
+
+//bankAccount.cpp
+#include <iostream>
+using namespace std;
+
+class BankAccount {
+    double balance;
+    static int totalAccount;
+
+public:
+    BankAccount() {
+        balance = 0;
+        totalAccount++;
+    }
+
+    BankAccount(double initialBal) {
+        balance = initialBal;
+        totalAccount++;
+    }
+
+    inline void showBal() {
+        cout << "Balance: " << balance << endl;
+    }
+
+    static void getTotalAccount() {
+        cout << "Total Accounts: " << totalAccount << endl;
+    }
+
+    friend void applyInterest(BankAccount &a, double rate);
+
+    ~BankAccount() {
+        cout << "Account closed!" << endl;
+        totalAccount--;
+    }
+};
+
+int BankAccount::totalAccount = 0;
+
+void applyInterest(BankAccount &a, double rate) {
+    a.balance += a.balance * rate / 100;
+    cout << "Modified Balance: " << a.balance << endl;
+}
+
+int main() {
+    BankAccount a1;
+    BankAccount a2(10000);
+
+    a1.showBal();
+    a2.showBal();
+
+    BankAccount::getTotalAccount();
+
+    applyInterest(a2, 5);
+
+    a2.showBal();
+
+    return 0;
+}
+------------------------------------------------------------
+
+//employee.cpp
+#include <iostream>
+using namespace std;
+
+class Employee {
+    int id;
+    string name;
+    double salary;
+    static int employeeCount;
+
+public:
+    Employee() {
+        id = 0;
+        name = "Unknown";
+        salary = 0.0;
+        employeeCount++;
+    }
+
+    Employee(int i, string n) {
+        id = i;
+        name = n;
+        salary = 0.0;
+        employeeCount++;
+    }
+
+    Employee(int i, string n, double s) {
+        id = i;
+        name = n;
+        salary = s;
+        employeeCount++;
+    }
+
+    inline void displayDetails() {
+        cout << "\nID: " << id;
+        cout << "\nName: " << name;
+        cout << "\nSalary: " << salary << endl;
+    }
+
+    static void showEmployeeCount() {
+        cout << "\nEmployee Count: " << employeeCount << endl;
+    }
+
+    friend void giveBonus(Employee &e, double bonus);
+
+    ~Employee() {
+        cout << "Employee removed: " << name << endl;
+        employeeCount--;
+    }
+};
+
+int Employee::employeeCount = 0;
+
+void giveBonus(Employee &e, double bonus) {
+    e.salary += bonus;
+    cout << "Bonus added successfully!\n";
+}
+
+int main() {
+    Employee e1;
+    Employee e2(101, "Rahul");
+    Employee e3(102, "Amit", 50000);
+
+    e1.displayDetails();
+    e2.displayDetails();
+    e3.displayDetails();
+
+    Employee::showEmployeeCount();
+
+    giveBonus(e3, 5000);
+
+    e3.displayDetails();
+
+    return 0;
+}
+------------------------------------------------------------
+
+//singleInheritance.cpp
+#include <iostream>
+using namespace std;
+
+class Person {
+protected:
+    string name;
+    int age;
+
+public:
+    Person(string n, int a) {
+        name = n;
+        age = a;
+    }
+};
+
+class Student : public Person {
+    int roll;
+    string course;
+
+public:
+    Student(string n, int a, int r, string c) : Person(n, a) {
+        roll = r;
+        course = c;
+    }
+
+    void displayDetails() {
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age << endl;
+        cout << "Roll: " << roll << endl;
+        cout << "Course: " << course << endl;
+    }
+};
+
+int main() {
+    Student s("Rahul", 20, 101, "BCA");
+
+    s.displayDetails();
+
+    return 0;
+}
+------------------------------------------------------------
+
+//eventManagement.cpp
+#include <iostream>
+using namespace std;
+
+// Part A: Single Inheritance
+class Person {
+protected:
+    string name, contactNumber;
+    int age;
+
+public:
+    Person(string n, int a, string c) {
+        name = n;
+        age = a;
+        contactNumber = c;
+    }
+
+    virtual void displayDetails() {
+        cout << "Name: " << name << endl;
+        cout << "Age: " << age << endl;
+        cout << "Contact: " << contactNumber << endl;
+    }
+};
+
+class Organizer : public Person {
+protected:
+    string organizationName;
+    int eventsManagedCount;
+
+public:
+    Organizer(string n, int a, string c, string org)
+        : Person(n, a, c) {
+        organizationName = org;
+        eventsManagedCount = 0;
+    }
+
+    void createEvent(string eventName) {
+        eventsManagedCount++;
+        cout << "Event created: " << eventName << endl;
+    }
+
+    void displayDetails() override {
+        Person::displayDetails();
+        cout << "Organization: " << organizationName << endl;
+        cout << "Events Managed: " << eventsManagedCount << endl;
+    }
+};
+
+// Part B: Multilevel Inheritance
+class EventManagerPro : public Organizer {
+    string certificationLevel;
+    double budgetHandled;
+
+public:
+    EventManagerPro(string n, int a, string c, string org,
+                    string cert, double budget)
+        : Organizer(n, a, c, org) {
+        certificationLevel = cert;
+        budgetHandled = budget;
+    }
+
+    void approveBudget(double amount) {
+        double limit;
+
+        if (certificationLevel == "Gold")
+            limit = 1000000;
+        else if (certificationLevel == "Silver")
+            limit = 500000;
+        else
+            limit = 100000;
+
+        if (amount <= limit && amount <= budgetHandled)
+            cout << "Budget Approved: " << amount << endl;
+        else
+            cout << "Budget Rejected!" << endl;
+    }
+
+    void displayDetails() override {
+        Organizer::displayDetails();
+        cout << "Certification: " << certificationLevel << endl;
+        cout << "Budget Handled: " << budgetHandled << endl;
+    }
+};
+
+// Part C: Multiple Inheritance
+class Venue {
+protected:
+    string venueName, location;
+    int capacity;
+
+public:
+    Venue(string v, int c, string l) {
+        venueName = v;
+        capacity = c;
+        location = l;
+    }
+
+    void venueInfo() {
+        cout << "Venue: " << venueName << endl;
+        cout << "Capacity: " << capacity << endl;
+        cout << "Location: " << location << endl;
+    }
+};
+
+class Sponsor {
+protected:
+    string sponsorName;
+    double sponsorshipAmount;
+
+public:
+    Sponsor(string s, double amount) {
+        sponsorName = s;
+        sponsorshipAmount = amount;
+    }
+
+    void sponsorInfo() {
+        cout << "Sponsor: " << sponsorName << endl;
+        cout << "Sponsorship Amount: " << sponsorshipAmount << endl;
+    }
+};
+
+class EventDetails : public Venue, public Sponsor {
+    string eventName, eventDate;
+
+public:
+    EventDetails(string v, int c, string l,
+                 string s, double amount,
+                 string e, string d)
+        : Venue(v, c, l), Sponsor(s, amount) {
+        eventName = e;
+        eventDate = d;
+    }
+
+    void fullEvent() {
+        cout << "\n--- Full Event Details ---\n";
+        cout << "Event Name: " << eventName << endl;
+        cout << "Event Date: " << eventDate << endl;
+        venueInfo();
+        sponsorInfo();
+    }
+};
+
+int main() {
+    cout << "--- Part A: Single Inheritance ---\n";
+    Organizer o("Rahul", 30, "9876543210", "ABC Events");
+    o.createEvent("Music Festival");
+    o.displayDetails();
+
+    cout << "\n--- Part B: Multilevel Inheritance ---\n";
+    EventManagerPro m("Amit", 35, "9876543211",
+                      "XYZ Events", "Gold", 800000);
+
+    m.createEvent("Tech Fest");
+    m.approveBudget(500000);
+    m.approveBudget(1200000);
+    m.displayDetails();
+
+    cout << "\n--- Part C: Multiple Inheritance ---\n";
+    EventDetails e("City Hall", 1000, "Delhi",
+                   "ABC Company", 500000,
+                   "Annual Fest", "25-12-2026");
+
+    e.fullEvent();
+
+    return 0;
+}
+------------------------------------------------------------
+
+//fileHandling.cpp
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    string name;
+    int age;
+
+    cout << "Enter name: ";
+    cin >> name;
+
+    cout << "Enter age: ";
+    cin >> age;
+
+    ofstream fout("student.txt");
+    fout << "Name: " << name << endl;
+    fout << "Age: " << age << endl;
+    fout.close();
+
+    ifstream fin("student.txt");
+    string line;
+
+    cout << "\nStudent Details:\n";
+
+    while (getline(fin, line)) {
+        cout << line << endl;
+    }
+
+    fin.close();
+
+    return 0;
+}
+------------------------------------------------------------
+
+//tryCatch.cpp
+#include <iostream>
+using namespace std;
+
+class Calculator {
+public:
+    double divide(double a, double b) {
+        if (b == 0)
+            throw "Division by zero not allowed!";
+        return a / b;
+    }
+};
+
+int main() {
+    Calculator c;
+    double a, b;
+
+    cout << "Enter two numbers: ";
+    cin >> a >> b;
+
+    try {
+        cout << "Result: " << c.divide(a, b) << endl;
+    }
+    catch (const char* msg) {
+        cout << "Error: " << msg << endl;
+    }
+
+    return 0;
+}
+------------------------------------------------------------
+
+//functionTemplate.cpp
+#include <iostream>
+using namespace std;
+
+template <class T>
+T findMax(T a, T b) {
+    return (a > b) ? a : b;
+}
+
+int main() {
+    cout << "Maximum of integers: " << findMax(10, 20) << endl;
+    cout << "Maximum of doubles: " << findMax(5.5, 2.5) << endl;
+    cout << "Maximum of characters: " << findMax('A', 'Z') << endl;
+
+    return 0;
+}
+------------------------------------------------------------
+</script>
+<script>
+(function(){
+var D={},cur=null,buf=[];
+var flush=function(){if(cur)D[cur]=buf.join('\n').replace(/^\n+/,'').replace(/\s+$/,'')};
+document.getElementById('d').textContent.split('\n').forEach(function(l){var m=l.match(/^\/\/(\S+\.(?:c|cpp))\s*$/);if(m){flush();cur=m[1];buf=[]}else if(/^-{10,}\s*$/.test(l)){flush();cur=null}else if(cur)buf.push(l)});
+flush();
+var strip=function(s){return s.toLowerCase().replace(/\.(c|cpp)$/,'')};
+var seg=location.hash.replace(/^#\/?/,'')||location.pathname.split('/').filter(Boolean).pop()||'';
+try{seg=decodeURIComponent(seg)}catch(e){}
+seg=strip(seg);
+var k=Object.keys(D).filter(function(n){return strip(n)===seg})[0];
+if(k){
+var code=D[k],lines=code.split('\n').length;
+var m=document.getElementById('app');
+m.id='v';m.textContent='';
+var h=document.createElement('div');h.className='h';
+var t=document.createElement('b');t.textContent=k;
+var b=document.createElement('button');b.textContent='Copy';
+b.onclick=function(){
+var ok=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1200)};
+if(navigator.clipboard){navigator.clipboard.writeText(code).then(ok)}
+else{var a=document.createElement('textarea');a.value=code;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}
+};
+var s=document.createElement('span');s.textContent=lines+' lines';
+h.append(t,s,b);
+var w=document.createElement('div');w.className='w';
+var n=document.createElement('pre');n.className='n';
+var nums=[];for(var i=1;i<=lines;i++)nums.push(i);
+n.textContent=nums.join('\n');
+var c=document.createElement('pre');c.textContent=code;
+w.append(n,c);m.append(h,w);
+}
+})();
+</script>
+</body>
+</html>
